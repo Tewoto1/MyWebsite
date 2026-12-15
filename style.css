@@ -93,6 +93,7 @@ article a {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+article a + a { margin-left: 1.25rem; }
 
 @media (max-width: 640px) {
   body { font-size: 17px; }
