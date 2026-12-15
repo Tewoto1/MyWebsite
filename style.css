@@ -1,0 +1,101 @@
+/* Layout: one white card on the left, the cube stays visible behind */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --rule: #e4e4e7;
+  --link: #1f4fa3;
+  --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { margin: 0; }
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: 9vh 0 9vh 7vw;
+  padding: 2.75rem 3rem 2.25rem;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+}
+
+p { margin: 0 0 0.9rem; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Link rows (LinkedIn / Resume, Home / Research) */
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: inline; }
+nav a, nav li a {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 1.5rem;
+}
+.card > nav { margin: 1.25rem 0 0; }
+main.card > nav { margin: 0 0 1.75rem; }
+
+/* Section heading on the home page */
+.card > h2 {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 2rem 0 0.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.card > ul { list-style: none; margin: 0; padding: 0; }
+
+/* Publications */
+article {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+article h2 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
+}
+article p {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.45rem;
+}
+article a {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .card { margin: 0; min-height: 100vh; border: 0; border-radius: 0; padding: 2.5rem 1.5rem; }
+  h1 { font-size: 2rem; }
+}
