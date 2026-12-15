@@ -110,3 +110,8 @@ article a + a { margin-left: 1.25rem; }
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+
+/* Card fades while the cube is being played with (class set by cube/main.js) */
+.card { transition: opacity 0.3s ease; }
+body.cube-playing .card { opacity: 0.15; pointer-events: none; }
+body.cube-playing { user-select: none; -webkit-user-select: none; }

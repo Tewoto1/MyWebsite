@@ -157,10 +157,20 @@ function grab(i, drag) {
   return [step[0] * s, step[1] * s];
 }
 
+// Fade the profile card while the cube is being played with, so the cube shows through
+const FADE_HOLD_MS = 700; // how long the card stays faded after the last interaction
+let fadeTimer = 0;
+function setPlaying(on, holdMs = FADE_HOLD_MS) {
+  clearTimeout(fadeTimer);
+  if (on) document.body.classList.add("cube-playing");
+  else fadeTimer = setTimeout(() => document.body.classList.remove("cube-playing"), holdMs);
+}
+
 function onDown(e) {
   const pos = [e.clientX, e.clientY];
   const sticker = cube.held ? -1 : stickerAt(...pos); // only one slice turns at a time
-  presses.set(e.pointerId, { start: pos, last: pos, sticker, turn: null });
+  const onCard = !!(e.target.closest && e.target.closest(".card")); // presses on the card (links, text) don't fade it
+  presses.set(e.pointerId, { start: pos, last: pos, sticker, turn: null, onCard });
   e.target.setPointerCapture(e.pointerId);
 }
 
@@ -168,6 +178,7 @@ function onMove(e) {
   const press = presses.get(e.pointerId);
   if (!press) return;
   const pos = [e.clientX, e.clientY];
+  if (!press.onCard && Math.hypot(...sub2(pos, press.start)) > DRAG_PX) setPlaying(true);
   if (press.sticker < 0) { // background drag: orbit the whole cube
     const dx = (pos[0] - press.last[0]) * ORBIT, dy = (pos[1] - press.last[1]) * ORBIT;
     homing = null;
@@ -185,6 +196,7 @@ function onUp(e) {
   const press = presses.get(e.pointerId);
   presses.delete(e.pointerId);
   if (press && press.turn !== null) cube.release(now, SNAP);
+  if (presses.size === 0) setPlaying(false);
 }
 
 function onDoubleClick() {
@@ -192,8 +204,11 @@ function onDoubleClick() {
 }
 
 function onKey(e) {
+  if (e.key !== "s" && e.key !== "r") return;
   if (e.key === "s") cube.scramble();
-  else if (e.key === "r") cube.reset();
+  else cube.reset();
+  setPlaying(true);
+  setPlaying(false, 1500);
 }
 
 setup();
