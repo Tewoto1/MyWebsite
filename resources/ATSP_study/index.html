@@ -181,7 +181,13 @@ Builds on: How Hamiltonicity became subexponential, Pools and an exact cost test
 Whenever I want to wrap up, ask me to draw how the steps depend on each other, from the integer costs to the final tour, and compare my picture with Figure 1.</script>
   <script>
     document.getElementById('copy').addEventListener('click', async (e) => {
-      await navigator.clipboard.writeText(document.getElementById('prompt-raw').textContent);
+      const text = document.getElementById('prompt-raw').textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
       e.target.textContent = 'Copied';
       setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
     });
