@@ -8,40 +8,180 @@
   <link rel="stylesheet" href="../../style.css">
   <style>
     .card { max-width: 46rem; }
-    .prompt-head { display: flex; justify-content: space-between; align-items: center; margin: 1.75rem 0 0.6rem; }
-    .prompt-head h2 {
-      font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0;
-    }
+    .card > h1 { font-size: 1.7rem; line-height: 1.3; }
+    .card > nav { margin: 0 0 1.5rem; }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.75rem 0 0.6rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    .prompt-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .copy-btn {
+      flex-shrink: 0;
       font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--link); background: #fff; border: 1px solid var(--rule);
       border-radius: 6px; padding: 0.35rem 0.7rem; cursor: pointer;
     }
-    #prompt {
-      margin: 0; padding: 1rem 1.1rem; background: #f7f7f8;
+    .prompt {
+      padding: 1.1rem 1.3rem; background: #f7f7f8;
       border: 1px solid var(--rule); border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.55;
-      white-space: pre-wrap; word-wrap: break-word;
+      font-size: 0.95rem; line-height: 1.6;
     }
+    .prompt h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+    .prompt p { margin: 0 0 0.7rem; }
+    .prompt .q { padding-left: 1.8rem; text-indent: -1.8rem; }
+    .prompt .qn { display: inline-block; width: 1.8rem; text-indent: 0; color: var(--muted); font-family: var(--sans); font-size: 0.85em; }
+    .prompt strong { font-weight: 600; }
+    @media (max-width: 640px) { .prompt { padding: 1rem; } .prompt-head { align-items: flex-start; } }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>ATSP study prompt</h1>
+    <h1>Study prompt for &quot;A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights&quot;</h1>
     <nav>
       <a href="../../index.html">Home</a>
     </nav>
+    <p>While working concurrently on the TSP result, I worked with Claude Opus 5.5 to understand the entire argument. I compressed the transcript and the questions that confused me into a list of directions and ideas, which I worked through in progression to understand the whole thing. I hope this prompt helps you, together with your AI agent, fully understand the argument of this paper.</p>
     <div class="prompt-head">
-      <h2>Prompt</h2>
+      <p>Paste everything below the line into ChatGPT or Claude, and attach the paper (PDF).</p>
       <button class="copy-btn" type="button" id="copy">Copy</button>
     </div>
-<pre id="prompt">[Prompt goes here.]</pre>
+    <div class="prompt">
+      <p>We will work through the attached paper, &quot;A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights&quot;, together. Below is a map of its topics, each with background and questions. There is no fixed order, but some topics depend on others. Start by asking me which topic I want to begin with, and let me jump between topics as I like. When I pick a topic, first tell me in a few sentences what problem it solves and how it connects to the topics around it, using its background. Then ask me its questions one at a time. Let me answer first, then correct or complete my answer using the paper&#x27;s definitions and the section given with the question. Each topic lists the topics it builds on. If I pick a topic whose prerequisites I have not covered, or my answer needs one, say which one and let me choose whether to go there first. When a topic mentions earlier work, explain only as much of it as this paper needs.</p>
+      <p><strong>Summary.</strong> The paper solves ATSP with arbitrary real edge costs in time 2^{O(n log log n/(log n)^{1/8})}, assuming the ETH counting algorithm. It reads the edge costs one bit at a time. A tour more than n above the current minimum can never become optimal, so only the active tours, those within n of the minimum, matter. There can be exponentially many of them, and their costs are long numbers, so the algorithm does not list or count them directly. Instead it keeps a list of pools, sums of at most p tours, that together cover every active tour. A pool whose cost is close to t times the minimum fixes the cost of every tour it covers by a short residue, so short counting queries can find the new minimum and test which covered tours stay active. After every bit the list is rebuilt by short random walks, and a backward-run argument shows that every active tour is covered with probability 2^{-o(n)}. Sparsification keeps the queries small, and the choice p = q^2 with q = floor((log n)^{1/8}) trades the length of the list against the cost of a query. Concurrently and independently, Jabal Ameli, Mohrin, Nederlof and Wang reached the same core idea and rebuild their lists differently.</p>
+      <h3>The 2^n wall</h3>
+      <p><strong>Builds on:</strong> nothing.</p>
+      <p><strong>What it is about:</strong> ATSP has been solved in time O(n^2 2^n) since the 1960s, and apart from polynomial savings nobody beat this on general inputs.</p>
+      <p><strong>Background:</strong> the Bellman and Held–Karp dynamic program over subsets; inclusion–exclusion for Hamiltonicity (count closed walks that avoid a set S, sum with signs over all S), which gives 2^n time in polynomial space; Stoian&#x27;s reduction to min-plus products combined with Liu&#x27;s min-plus algorithm, which gives O(2^n n^{1.855}). (Section 1)</p>
+      <p class="q"><span class="qn">1.</span> What does the Held–Karp table store, and why does it have 2^n rows?</p>
+      <p class="q"><span class="qn">2.</span> In the inclusion–exclusion count, why does every closed walk that misses a vertex cancel, and why does every Hamiltonian cycle count once?</p>
+      <h3>How Hamiltonicity became subexponential</h3>
+      <p><strong>Builds on:</strong> The 2^n wall (inclusion–exclusion is the idea behind signed counting).</p>
+      <p><strong>What it is about:</strong> the refutation of ETH gave algorithms that count the satisfying assignments of sparse systems of local tests in subexponential time. Turning this into a Hamiltonicity algorithm needed two more steps: shrink the graph to O(n) edges, and express &quot;these edges form a tour&quot; by local tests.</p>
+      <p><strong>Background:</strong> the counting algorithms of OpenAI and Anthropic; sparsification and subexponential Hamiltonicity by Koana, Kumabe and Nederlof, and by Ajaykrishnan E S, Lokshtanov, Saurabh and Xue; signed counting of cycle covers, which cancels the covers that are not single cycles. (Sections 1, 3.3, 3.4 and Appendix C)</p>
+      <p class="q"><span class="qn">3.</span> What does the ETH counting algorithm count, and why does its running time depend on the number of bits s rather than on n?</p>
+      <p class="q"><span class="qn">4.</span> Why must the graph be sparse before the counting algorithm helps, and what does sparsification guarantee about the optimal tour?</p>
+      <p class="q"><span class="qn">5.</span> Local tests can check that every vertex has one edge in and one edge out. That gives cycle covers, not tours. How does signed counting remove the covers with more than one cycle?</p>
+      <h3>Why weights break it</h3>
+      <p><strong>Builds on:</strong> The 2^n wall, How Hamiltonicity became subexponential.</p>
+      <p><strong>What it is about:</strong> with costs, the count has to carry the cost of each tour, and long costs make the count too large.</p>
+      <p><strong>Background:</strong> the weighted inclusion–exclusion (put x^{w(e)} on every edge and read off the lowest power), which costs time proportional to the largest weight W; the earlier subexponential bounds for small or moderate costs in Table 1. (Section 1, Table 1 and Appendix D)</p>
+      <p class="q"><span class="qn">6.</span> Why does carrying the cost inside the count cost a factor of about W, and why is that fatal for costs of n bits?</p>
+      <p class="q"><span class="qn">7.</span> Why can&#x27;t we just reduce costs modulo a small number Q and look for the residue of the minimum? What goes wrong with tours far above the minimum?</p>
+      <h3>Reading the costs one bit at a time</h3>
+      <p><strong>Builds on:</strong> Why weights break it.</p>
+      <p><strong>What it is about:</strong> append one bit of every cost per round. Each round doubles every tour cost and adds at most n.</p>
+      <p class="q"><span class="qn">8.</span> Why does a tour more than n above the current minimum never become optimal? (Section 2.1)</p>
+      <p class="q"><span class="qn">9.</span> Why is every tour that is active after a bit also active before it, that is, A(c′) ⊆ A(c)? (Section 4 and Lemma 4.1)</p>
+      <h3>Pools and an exact cost test</h3>
+      <p><strong>Builds on:</strong> Reading the costs one bit at a time.</p>
+      <p><strong>What it is about:</strong> the active tours are too many to list, so we store sums of tours, which cover many tours at once.</p>
+      <p class="q"><span class="qn">10.</span> What does a pool store, and how can one pool of two tours cover 2^{n/3} tours? (Section 2.2 and Figure 2)</p>
+      <p class="q"><span class="qn">11.</span> Why does a bound on the excess of a pool turn the cost test into a short residue test? (Section 2.2 and Lemma 4.2)</p>
+      <p class="q"><span class="qn">12.</span> Why do we need the decomposition check, that the rest of the pool also splits into tours? (Section 2.2)</p>
+      <h3>Reading one more bit</h3>
+      <p><strong>Builds on:</strong> Pools and an exact cost test.</p>
+      <p class="q"><span class="qn">13.</span> How is the new minimum found from the old list? (Section 2.3 and Lemma 4.1)</p>
+      <p class="q"><span class="qn">14.</span> Why does the list have to be rebuilt after every bit? (Section 2.3)</p>
+      <h3>Rebuilding the list by random walks</h3>
+      <p><strong>Builds on:</strong> Pools and an exact cost test, Reading one more bit.</p>
+      <p><strong>What it is about:</strong> this is where the paper differs from the concurrent work of Jabal Ameli, Mohrin, Nederlof and Wang, who rebuild their lists by sampling sums from the old list and a covering argument from additive combinatorics.</p>
+      <p class="q"><span class="qn">15.</span> What is the state V_i of a walk, and why do the weights 1, ..., i make each drawn pool an allowed sum at the next step? (Section 2.4)</p>
+      <p class="q"><span class="qn">16.</span> Why is a fixed active tour covered with probability 2^{-o(n)}, and what does the backward process do in this argument? (Section 2.4 and Lemma 5.3)</p>
+      <p class="q"><span class="qn">17.</span> Why do the new pools stay admissible? (Section 2.4 and Lemma 5.2)</p>
+      <p class="q"><span class="qn">18.</span> How do pairwise independent hashes let us draw a pool with probability at least 1/(8|D|) using only yes-or-no queries? (Section 2.5, Lemma 5.4 and Appendix A)</p>
+      <h3>Queries, sparsity and the rate</h3>
+      <p><strong>Builds on:</strong> How Hamiltonicity became subexponential, Pools and an exact cost test, Rebuilding the list by random walks.</p>
+      <p class="q"><span class="qn">19.</span> What questions does the algorithm ask the ETH counting algorithm, and what is a tour variable? (Sections 2.5 and 3.4)</p>
+      <p class="q"><span class="qn">20.</span> How do p and q trade the length of the list against the time of a query, and where does the rate of Theorem 1.1 come from? (Section 2.6 and Section 6)</p>
+      <p class="q"><span class="qn">21.</span> The concurrent paper gets exponent (log n)^{1/36} and this paper gets (log n)^{1/8}. Which parts of the two arguments are the same, and which part differs? (Section 1 and Use of AI)</p>
+      <p>Whenever I want to wrap up, ask me to draw how the steps depend on each other, from the integer costs to the final tour, and compare my picture with Figure 1.</p>
+    </div>
   </main>
+  <script type="text/plain" id="prompt-raw">We will work through the attached paper, "A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights", together. Below is a map of its topics, each with background and questions. There is no fixed order, but some topics depend on others. Start by asking me which topic I want to begin with, and let me jump between topics as I like. When I pick a topic, first tell me in a few sentences what problem it solves and how it connects to the topics around it, using its background. Then ask me its questions one at a time. Let me answer first, then correct or complete my answer using the paper's definitions and the section given with the question. Each topic lists the topics it builds on. If I pick a topic whose prerequisites I have not covered, or my answer needs one, say which one and let me choose whether to go there first. When a topic mentions earlier work, explain only as much of it as this paper needs.
+
+Summary. The paper solves ATSP with arbitrary real edge costs in time 2^{O(n log log n/(log n)^{1/8})}, assuming the ETH counting algorithm. It reads the edge costs one bit at a time. A tour more than n above the current minimum can never become optimal, so only the active tours, those within n of the minimum, matter. There can be exponentially many of them, and their costs are long numbers, so the algorithm does not list or count them directly. Instead it keeps a list of pools, sums of at most p tours, that together cover every active tour. A pool whose cost is close to t times the minimum fixes the cost of every tour it covers by a short residue, so short counting queries can find the new minimum and test which covered tours stay active. After every bit the list is rebuilt by short random walks, and a backward-run argument shows that every active tour is covered with probability 2^{-o(n)}. Sparsification keeps the queries small, and the choice p = q^2 with q = floor((log n)^{1/8}) trades the length of the list against the cost of a query. Concurrently and independently, Jabal Ameli, Mohrin, Nederlof and Wang reached the same core idea and rebuild their lists differently.
+
+## The 2^n wall
+
+Builds on: nothing.
+
+What it is about: ATSP has been solved in time O(n^2 2^n) since the 1960s, and apart from polynomial savings nobody beat this on general inputs.
+
+Background: the Bellman and Held–Karp dynamic program over subsets; inclusion–exclusion for Hamiltonicity (count closed walks that avoid a set S, sum with signs over all S), which gives 2^n time in polynomial space; Stoian's reduction to min-plus products combined with Liu's min-plus algorithm, which gives O(2^n n^{1.855}). (Section 1)
+
+1. What does the Held–Karp table store, and why does it have 2^n rows?
+2. In the inclusion–exclusion count, why does every closed walk that misses a vertex cancel, and why does every Hamiltonian cycle count once?
+
+## How Hamiltonicity became subexponential
+
+Builds on: The 2^n wall (inclusion–exclusion is the idea behind signed counting).
+
+What it is about: the refutation of ETH gave algorithms that count the satisfying assignments of sparse systems of local tests in subexponential time. Turning this into a Hamiltonicity algorithm needed two more steps: shrink the graph to O(n) edges, and express "these edges form a tour" by local tests.
+
+Background: the counting algorithms of OpenAI and Anthropic; sparsification and subexponential Hamiltonicity by Koana, Kumabe and Nederlof, and by Ajaykrishnan E S, Lokshtanov, Saurabh and Xue; signed counting of cycle covers, which cancels the covers that are not single cycles. (Sections 1, 3.3, 3.4 and Appendix C)
+
+3. What does the ETH counting algorithm count, and why does its running time depend on the number of bits s rather than on n?
+4. Why must the graph be sparse before the counting algorithm helps, and what does sparsification guarantee about the optimal tour?
+5. Local tests can check that every vertex has one edge in and one edge out. That gives cycle covers, not tours. How does signed counting remove the covers with more than one cycle?
+
+## Why weights break it
+
+Builds on: The 2^n wall, How Hamiltonicity became subexponential.
+
+What it is about: with costs, the count has to carry the cost of each tour, and long costs make the count too large.
+
+Background: the weighted inclusion–exclusion (put x^{w(e)} on every edge and read off the lowest power), which costs time proportional to the largest weight W; the earlier subexponential bounds for small or moderate costs in Table 1. (Section 1, Table 1 and Appendix D)
+
+6. Why does carrying the cost inside the count cost a factor of about W, and why is that fatal for costs of n bits?
+7. Why can't we just reduce costs modulo a small number Q and look for the residue of the minimum? What goes wrong with tours far above the minimum?
+
+## Reading the costs one bit at a time
+
+Builds on: Why weights break it.
+
+What it is about: append one bit of every cost per round. Each round doubles every tour cost and adds at most n.
+
+8. Why does a tour more than n above the current minimum never become optimal? (Section 2.1)
+9. Why is every tour that is active after a bit also active before it, that is, A(c′) ⊆ A(c)? (Section 4 and Lemma 4.1)
+
+## Pools and an exact cost test
+
+Builds on: Reading the costs one bit at a time.
+
+What it is about: the active tours are too many to list, so we store sums of tours, which cover many tours at once.
+
+10. What does a pool store, and how can one pool of two tours cover 2^{n/3} tours? (Section 2.2 and Figure 2)
+11. Why does a bound on the excess of a pool turn the cost test into a short residue test? (Section 2.2 and Lemma 4.2)
+12. Why do we need the decomposition check, that the rest of the pool also splits into tours? (Section 2.2)
+
+## Reading one more bit
+
+Builds on: Pools and an exact cost test.
+
+13. How is the new minimum found from the old list? (Section 2.3 and Lemma 4.1)
+14. Why does the list have to be rebuilt after every bit? (Section 2.3)
+
+## Rebuilding the list by random walks
+
+Builds on: Pools and an exact cost test, Reading one more bit.
+
+What it is about: this is where the paper differs from the concurrent work of Jabal Ameli, Mohrin, Nederlof and Wang, who rebuild their lists by sampling sums from the old list and a covering argument from additive combinatorics.
+
+15. What is the state V_i of a walk, and why do the weights 1, ..., i make each drawn pool an allowed sum at the next step? (Section 2.4)
+16. Why is a fixed active tour covered with probability 2^{-o(n)}, and what does the backward process do in this argument? (Section 2.4 and Lemma 5.3)
+17. Why do the new pools stay admissible? (Section 2.4 and Lemma 5.2)
+18. How do pairwise independent hashes let us draw a pool with probability at least 1/(8|D|) using only yes-or-no queries? (Section 2.5, Lemma 5.4 and Appendix A)
+
+## Queries, sparsity and the rate
+
+Builds on: How Hamiltonicity became subexponential, Pools and an exact cost test, Rebuilding the list by random walks.
+
+19. What questions does the algorithm ask the ETH counting algorithm, and what is a tour variable? (Sections 2.5 and 3.4)
+20. How do p and q trade the length of the list against the time of a query, and where does the rate of Theorem 1.1 come from? (Section 2.6 and Section 6)
+21. The concurrent paper gets exponent (log n)^{1/36} and this paper gets (log n)^{1/8}. Which parts of the two arguments are the same, and which part differs? (Section 1 and Use of AI)
+
+Whenever I want to wrap up, ask me to draw how the steps depend on each other, from the integer costs to the final tour, and compare my picture with Figure 1.</script>
   <script>
     document.getElementById('copy').addEventListener('click', async (e) => {
-      await navigator.clipboard.writeText(document.getElementById('prompt').innerText);
+      await navigator.clipboard.writeText(document.getElementById('prompt-raw').textContent);
       e.target.textContent = 'Copied';
       setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
     });
