@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building in progress · Tony Y. Wu</title>
+  <!-- This page is served at any unknown path, so resolve links from the site root
+       (/ on Vercel, /MyWebsite/ on GitHub Pages). -->
+  <script>document.write('<base href="' + (location.pathname.startsWith('/MyWebsite') ? '/MyWebsite/' : '/') + '">');</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html">Home</a>
+    <button class="controls-toggle" type="button" aria-expanded="false" aria-controls="controls">Cube controls</button>
+  </div>
+  <div class="controls-panel" id="controls" hidden>
+    <button class="controls-close" type="button" aria-label="Close">&times;</button>
+    <h2>Cube controls</h2>
+    <ul>
+      <li>Drag a face to turn that slice</li>
+      <li>Drag empty space to rotate the cube</li>
+      <li>Double-click to return to the starting view</li>
+      <li><kbd>S</kbd> scrambles, <kbd>R</kbd> solves</li>
+    </ul>
+  </div>
+  <div class="notice">
+    <h1>Building in progress</h1>
+    <p>In the meantime, play with the Rubik's cube below.</p>
+  </div>
+  <canvas id="cube" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; touch-action: none;"></canvas>
+  <script type="module" src="cube/main.js"></script>
+  <script>
+    const panel = document.getElementById("controls");
+    const toggle = document.querySelector(".controls-toggle");
+    const setOpen = (open) => { panel.hidden = !open; toggle.setAttribute("aria-expanded", open); };
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    panel.querySelector(".controls-close").addEventListener("click", () => setOpen(false));
+    // Presses on the bar or panel are not cube moves
+    for (const el of [panel, document.querySelector(".top-bar")]) {
+      el.addEventListener("pointerdown", (e) => e.stopPropagation());
+    }
+    // First touch of the cube (or S / R) fades the message away for good
+    const touched = () => document.body.classList.add("cube-touched");
+    window.addEventListener("pointerdown", (e) => { if (e.target.id === "cube") touched(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "s" || e.key === "r") touched(); });
+  </script>
+</body>
+</html>
