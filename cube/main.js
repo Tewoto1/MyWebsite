@@ -157,17 +157,27 @@ function grab(i, drag) {
   return [step[0] * s, step[1] * s];
 }
 
-// Fade the profile card while the cube is being played with, so the cube shows through
-const FADE_HOLD_MS = 700; // how long the card stays faded after the last interaction
-let fadeTimer = 0;
-function setPlaying(on, holdMs = FADE_HOLD_MS) {
-  clearTimeout(fadeTimer);
-  if (on) document.body.classList.add("cube-playing");
-  else fadeTimer = setTimeout(() => document.body.classList.remove("cube-playing"), holdMs);
+// Fade the profile card once the cube is played with, so the cube shows through.
+// It stays faded until the card itself is clicked or tapped again.
+function setPlaying() {
+  document.body.classList.add("cube-playing");
+}
+
+// While faded the card ignores pointer events, so check whether a press lands inside it
+function onFadedCard([x, y]) {
+  if (!document.body.classList.contains("cube-playing")) return false;
+  const card = document.querySelector(".card");
+  if (!card) return false;
+  const r = card.getBoundingClientRect();
+  return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
 
 function onDown(e) {
   const pos = [e.clientX, e.clientY];
+  if (onFadedCard(pos)) { // tap on the faded card brings it back, and does nothing else
+    document.body.classList.remove("cube-playing");
+    return;
+  }
   const sticker = cube.held ? -1 : stickerAt(...pos); // only one slice turns at a time
   const onCard = !!(e.target.closest && e.target.closest(".card")); // presses on the card (links, text) don't fade it
   presses.set(e.pointerId, { start: pos, last: pos, sticker, turn: null, onCard });
@@ -178,7 +188,7 @@ function onMove(e) {
   const press = presses.get(e.pointerId);
   if (!press) return;
   const pos = [e.clientX, e.clientY];
-  if (!press.onCard && Math.hypot(...sub2(pos, press.start)) > DRAG_PX) setPlaying(true);
+  if (!press.onCard && Math.hypot(...sub2(pos, press.start)) > DRAG_PX) setPlaying();
   if (press.sticker < 0) { // background drag: orbit the whole cube
     const dx = (pos[0] - press.last[0]) * ORBIT, dy = (pos[1] - press.last[1]) * ORBIT;
     homing = null;
@@ -196,7 +206,6 @@ function onUp(e) {
   const press = presses.get(e.pointerId);
   presses.delete(e.pointerId);
   if (press && press.turn !== null) cube.release(now, SNAP);
-  if (presses.size === 0) setPlaying(false);
 }
 
 function onDoubleClick() {
@@ -207,8 +216,7 @@ function onKey(e) {
   if (e.key !== "s" && e.key !== "r") return;
   if (e.key === "s") cube.scramble();
   else cube.reset();
-  setPlaying(true);
-  setPlaying(false, 1500);
+  setPlaying();
 }
 
 setup();
