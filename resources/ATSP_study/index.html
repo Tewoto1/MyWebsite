@@ -27,13 +27,13 @@
     .prompt details { border-top: 1px solid var(--rule); }
     .prompt details:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: 0.9rem; }
     .prompt summary {
-      cursor: pointer; list-style: none; padding: 0.65rem 0 0.65rem 1.3rem; position: relative;
+      cursor: pointer; list-style: none; padding: 0.65rem 0; display: flex; align-items: center; gap: 0.55rem;
       font-family: var(--sans); font-size: 0.92rem; font-weight: 600;
     }
     .prompt summary::-webkit-details-marker { display: none; }
     .prompt summary::before {
-      content: "\25B6"; position: absolute; left: 0; top: 0.78rem; width: 1rem; text-align: center;
-      color: var(--muted); font-size: 0.62rem; line-height: 1.2; transition: transform 0.15s ease;
+      content: "\25B6"; flex: none; width: 0.75rem; text-align: center;
+      color: var(--muted); font-size: 0.6rem; line-height: 1; transition: transform 0.15s ease;
     }
     .prompt details[open] > summary::before { transform: rotate(90deg); }
     .prompt summary:hover { color: var(--link); }
