@@ -94,6 +94,7 @@ article a {
   text-transform: uppercase;
 }
 article a + a { margin-left: 1.25rem; }
+article p a { font: inherit; letter-spacing: normal; text-transform: none; }
 
 @media (max-width: 640px) {
   body { font-size: 17px; }
