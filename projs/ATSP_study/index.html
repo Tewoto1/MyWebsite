@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATSP study prompt</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .card { max-width: 46rem; }
+    .card > h1 { font-size: 1.7rem; line-height: 1.3; }
+    .card > nav { margin: 0 0 1.5rem; }
+    .prompt-head { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin: 1.75rem 0 0.6rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    .copy-btn {
+      flex-shrink: 0;
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--link); background: #fff; border: 1px solid var(--rule);
+      border-radius: 6px; padding: 0.35rem 0.7rem; cursor: pointer;
+    }
+    .prompt {
+      padding: 1.1rem 1.3rem; background: #f7f7f8;
+      border: 1px solid var(--rule); border-radius: 6px;
+      font-size: 0.95rem; line-height: 1.6;
+    }
+    .prompt p { margin: 0 0 0.7rem; }
+    .prompt strong { font-weight: 600; }
+    .prompt details { border-top: 1px solid var(--rule); }
+    .prompt details:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: 0.9rem; }
+    .prompt summary {
+      cursor: pointer; list-style: none; padding: 0.65rem 0; display: flex; align-items: center; gap: 0.55rem;
+      font-family: var(--sans); font-size: 0.92rem; font-weight: 600;
+    }
+    .prompt summary::-webkit-details-marker { display: none; }
+    .prompt summary::before {
+      content: "\25B6"; flex: none; width: 0.75rem; text-align: center;
+      color: var(--muted); font-size: 0.6rem; line-height: 1; transition: transform 0.15s ease;
+    }
+    .prompt details[open] > summary::before { transform: rotate(90deg); }
+    .prompt summary:hover { color: var(--link); }
+    .prompt .body { padding: 0 0 0.6rem 1.3rem; }
+    .prompt h4 {
+      font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.4rem;
+    }
+    .prompt ol, .prompt ul { margin: 0 0 0.7rem; padding-left: 1.6rem; }
+    .prompt li { margin-bottom: 0.35rem; }
+    .prompt .end { margin: 0; }
+    @media (max-width: 640px) { .prompt { padding: 1rem; } .prompt-head { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Study prompt for &quot;A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights&quot;</h1>
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../../projs/">Projs</a>
+    </nav>
+    <p>While working concurrently on the TSP result, I worked with Claude Opus 5.5 to understand the entire argument. I compressed the transcript and the questions that confused me into a list of directions and ideas, which I worked through in progression to understand the whole thing. I hope this prompt, read in conjunction with the paper&#x27;s PDF, helps you and your AI agent fully understand its argument.</p>
+    <div class="prompt-head">
+      <button class="copy-btn" type="button" id="toggle">Expand all</button>
+      <button class="copy-btn" type="button" id="copy">Copy</button>
+    </div>
+    <div class="prompt">
+      <p>We will work through the attached paper, &quot;A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights&quot;, together. Below is the paper&#x27;s story, told as a map of topics. Each topic has the story so far, the key idea, questions, common pitfalls, and ideas to try. There is no fixed order, but some topics depend on others.</p>
+      <details><summary>How to run the session</summary><div class="body"><ol start="1"><li>Start by asking me which topic I want to begin with, and let me jump between topics as I like. Each topic lists the topics it builds on. If I pick a topic whose prerequisites I have not covered, or my answer needs one, say which one and let me choose whether to go there first.</li><li>When I pick a topic, tell me the story so far in a few sentences, so I know which problem this topic solves and why the previous idea was not enough. Do not give away the key idea yet.</li><li>Ask me the topic&#x27;s questions one at a time. Let me answer first. Then correct or complete my answer using the paper&#x27;s definitions and the section given with the question, and give the key idea in your own words with a small concrete example.</li><li>Watch for the common pitfalls listed with the topic. If my answer falls into one, say which one and show me a small example where the wrong version fails.</li><li>After the questions, offer me the ideas to try. These are open-ended. Let me think first and only give hints when I ask.</li><li>Tell me when my answer uses a fact that the paper only proves later. When a topic mentions earlier work, explain only as much of it as this paper needs.</li></ol></div></details>
+      <details><summary>Summary</summary><div class="body"><p>The paper solves ATSP with arbitrary real edge costs in time 2^{O(n log log n/(log n)^{1/8})}, assuming the ETH counting algorithm. It reads the edge costs one bit at a time. A tour more than n above the current minimum can never become optimal, so only the active tours, those within n of the minimum, matter. There can be exponentially many of them, and their costs are long numbers, so the algorithm does not list or count them directly. Instead it keeps a list of pools, sums of at most p tours, that together cover every active tour. A pool whose cost is close to t times the minimum fixes the cost of every tour it covers by a short residue, so short counting queries can find the new minimum and test which covered tours stay active. After every bit the list is rebuilt by short random walks, and a backward-run argument shows that every active tour is covered with probability 2^{-o(n)}. Sparsification keeps the queries small, and the choice p = q^2 with q = floor((log n)^{1/8}) trades the length of the list against the cost of a query. Concurrently and independently, Jabal Ameli, Mohrin, Nederlof and Wang reached the same core idea and rebuild their lists differently.</p></div></details>
+      <details class="topic"><summary>1. The 2^n wall</summary><div class="body"><p><strong>Builds on:</strong> nothing.</p><p><strong>The story so far:</strong> ATSP asks for a cheapest directed cycle through all n vertices. It has been solved in time O(n^2 2^n) since the 1960s. Apart from polynomial savings, the latest being O(2^n n^{1.855}) from Stoian&#x27;s reduction to min-plus products with Liu&#x27;s min-plus algorithm, nobody beat this on general inputs. (Section 1)</p><p><strong>Key idea:</strong> there are two classic ways to pay 2^n. The Held–Karp dynamic program stores, for every set S of vertices and every end vertex v, the cheapest path from a fixed start that visits exactly S and ends at v. Inclusion–exclusion instead counts closed walks of length n from the start that avoid a set S, which is one entry of a matrix power, and sums these counts over all S with sign (-1)^{|S|}. Walks that miss a vertex cancel, and each Hamiltonian cycle is counted once, in polynomial space.</p><h4>Questions</h4><ol start="1"><li>What does the Held–Karp table store, and why does it have about 2^n n entries?</li><li>In the inclusion–exclusion count, why does every closed walk that misses a vertex cancel, and why does every Hamiltonian cycle count once?</li></ol><h4>Common pitfalls</h4><ul><li>Thinking A^n alone counts Hamiltonian cycles. The matrix power forgets which vertices a walk visited, so it also counts walks that repeat vertices.</li><li>Forgetting that inclusion–exclusion counts, while TSP minimizes. Subtraction works for counts but not inside a minimum.</li></ul><h4>Ideas to try</h4><ul><li>Count closed walks of length 3 that avoid S on a 3-vertex example by hand, and watch the cancellation happen.</li></ul></div></details>
+      <details class="topic"><summary>2. How Hamiltonicity became subexponential</summary><div class="body"><p><strong>Builds on:</strong> 1.</p><p><strong>The story so far:</strong> inclusion–exclusion still sums over 2^n sets. In October 2026, OpenAI and Anthropic refuted the Exponential Time Hypothesis with algorithms that count the satisfying assignments of sparse systems of local tests in subexponential time. Turning this into a Hamiltonicity algorithm needed two more steps: shrink the graph to O(n) edges, and express &quot;these edges form a tour&quot; by local tests.</p><p><strong>Background:</strong> the counting algorithms of OpenAI and Anthropic; sparsification and subexponential Hamiltonicity by Koana, Kumabe and Nederlof, and by Ajaykrishnan E S, Lokshtanov, Saurabh and Xue; signed counting of cycle covers. (Sections 1, 3.3, 3.4 and Appendix C)</p><p><strong>Key idea:</strong> the ETH counting algorithm takes s bits and tests that each read a few of them, and counts the assignments that pass every test in time 2^{O(s/sqrt(log s))}. A tour is described by one bit per edge, so s is about the number of edges m, and the graph must be sparse. Local tests can check that every vertex has one edge in and one edge out, which gives cycle covers. A signed count, where every cycle that avoids a root can be marked and each mark flips the sign, cancels every cover with a cycle that avoids the root and leaves exactly the tours.</p><h4>Questions</h4><ol start="3"><li>What does the ETH counting algorithm count, and why does its running time depend on the number of bits s rather than on n?</li><li>Why must the graph be sparse before the counting algorithm helps, and what does sparsification guarantee about the optimal tour?</li><li>Local tests can check that every vertex has one edge in and one edge out. That gives cycle covers, not tours. How does signed counting remove the covers with more than one cycle?</li></ol><h4>Common pitfalls</h4><ul><li>Thinking the counting algorithm is subexponential in n for any graph. On a dense graph s is about n^2, and 2^{n^2/sqrt(log n)} is far worse than 2^n.</li><li>Thinking a local test can check connectivity. No single test sees the whole cover. The connectivity is handled by cancellation in the count, not by a test.</li><li>Thinking sparsification produces one sparse graph. It produces a list of 2^{o(n)} sparse subgraphs, and at least one of them keeps a cheapest tour.</li></ul><h4>Ideas to try</h4><ul><li>Take a 4-vertex graph with one tour and one cover made of two 2-cycles, and check by hand that the signed count gives 1.</li></ul></div></details>
+      <details class="topic"><summary>3. Why weights break it</summary><div class="body"><p><strong>Builds on:</strong> 1, 2.</p><p><strong>The story so far:</strong> Hamiltonicity is now subexponential, but TSP asks for a minimum, and costs can be long numbers.</p><p><strong>Background:</strong> the weighted inclusion–exclusion (put x^{w(e)} on every edge and read off the lowest power), which costs time proportional to the largest weight W; the earlier subexponential bounds for small or moderate costs in Table 1. (Section 1 and Table 1)</p><p><strong>Key idea:</strong> putting x^{w(e)} on each edge turns the count into a polynomial whose lowest surviving power is the minimum cost. The polynomial has degree up to nW, so with n-bit costs it has about 2^n coefficients. A count with costs written into it has to carry these long numbers, which is exactly what the sparse counting algorithm cannot afford.</p><h4>Questions</h4><ol start="6"><li>Why does carrying the cost inside the count cost a factor of about W, and why is that fatal for costs of n bits?</li><li>Why can&#x27;t we just reduce costs modulo a small number Q and look for the residue of the minimum? What goes wrong with tours far above the minimum?</li></ol><h4>Common pitfalls</h4><ul><li>Thinking the trouble is partial walks that are expensive now but cheap later. Reducing mod Q along the way is harmless. The trouble is at the end: every tour is counted, and a tour far above the minimum can have the same residue as a cheap one.</li><li>Thinking a bigger modulus fixes it. A modulus larger than every cost difference brings back the long numbers.</li></ul><h4>Ideas to try</h4><ul><li>With costs in {0, ..., 100} and Q = 7, build two tours whose costs differ by 7 and see that the residues cannot tell them apart.</li></ul></div></details>
+      <details class="topic"><summary>4. Reading the costs one bit at a time</summary><div class="body"><p><strong>Builds on:</strong> 3.</p><p><strong>The story so far:</strong> the count can only handle a short range of costs. So we make sure the costs we count are always in a short range.</p><p><strong>Key idea:</strong> append one bit of every cost per round, from the most significant bit. The new cost of a tour is c&#x27;(x) = 2c(x) + β(x), where β(x) ≤ n counts the edges of x whose next bit is one. So the new minimum μ&#x27; satisfies 2μ ≤ μ&#x27; ≤ 2μ + n. If c(x) &gt; μ + n, then c&#x27;(x) ≥ 2c(x) &gt; 2μ + 2n ≥ μ&#x27; + n, so a tour more than n above the minimum stays more than n above it forever. Only the active tours, those within n of the current minimum, can still become optimal.</p><h4>Questions</h4><ol start="8"><li>Why does a tour more than n above the current minimum never become optimal? (Section 2.1)</li><li>Why is every tour that is active after a bit also active before it, that is, A(c′) ⊆ A(c)? (Section 4 and Lemma 4.1)</li></ol><h4>Common pitfalls</h4><ul><li>Measuring &quot;within n&quot; in the original units. It is n units of the last bit read.</li><li>Thinking the active tours are few. If all costs share their first bits, every tour is active, and there can be (n-1)! of them.</li></ul><h4>Ideas to try</h4><ul><li>Write three edge costs in binary, read them bit by bit, and track which tours of a 4-vertex graph stay active.</li></ul></div></details>
+      <details class="topic"><summary>5. Pools and an exact cost test</summary><div class="body"><p><strong>Builds on:</strong> 4.</p><p><strong>The story so far:</strong> the active tours have costs in a short window, but there are too many to list, and deciding which tours are active needs their full costs.</p><p><strong>Key idea:</strong> a pool is the sum of t ≤ p tours as a vector of edge multiplicities. It covers a tour x if the pool minus x is still a sum of t-1 tours. A pool covers many tours besides the ones it was formed from. The excess of a pool U is c(U) - tμ. Every tour has cost at least μ, so in any decomposition of U every term c(x_i) - μ is nonnegative and at most the excess. If the excess is at most 2^{p-1}n, the cost of every tour the pool covers is pinned down by a residue modulo a short number, and the counting algorithm can test it.</p><h4>Questions</h4><ol start="10"><li>What does a pool store, and how can one pool of two tours cover 2^{n/3} tours? (Section 2.2 and Figure 2)</li><li>Why does a bound on the excess of a pool turn the cost test into a short residue test? (Section 2.2 and Lemma 4.2)</li><li>Why do we need the decomposition check, that the rest of the pool also splits into tours? (Section 2.2)</li></ol><h4>Common pitfalls</h4><ul><li>Confusing &quot;covers&quot; with &quot;was formed from&quot;. A pool covers every tour that completes to a decomposition, including tours nobody drew.</li><li>Checking only that a tour uses edges of the pool. Then the rest of the pool can be a cycle cover instead of tours, and the residue can report a wrong cost.</li><li>Forgetting why the terms are nonnegative. It is because μ is the minimum. With a prescribed target cost instead of the minimum, terms could be negative and the residue argument breaks.</li></ul><h4>Ideas to try</h4><ul><li>Draw Figure 2 for n = 6 and list the tours that the pool covers.</li></ul></div></details>
+      <details class="topic"><summary>6. Reading one more bit</summary><div class="body"><p><strong>Builds on:</strong> 5.</p><p><strong>The story so far:</strong> we have a list of pools that covers every active tour. Now one more bit arrives.</p><p><strong>Key idea:</strong> the old pools still cover every tour that is active after the bit, since A(c&#x27;) ⊆ A(c). Queries on the old pools find the new minimum μ&#x27; = 2μ + δ and which covered tours stay active. But each new bit doubles the excess of a pool and adds up to pn, so after a few bits the pools leave the short range. The list must be rebuilt after every bit.</p><h4>Questions</h4><ol start="13"><li>How is the new minimum found from the old list? (Section 2.3 and Lemma 4.1)</li><li>Why does the list have to be rebuilt after every bit? (Section 2.3)</li></ol><h4>Common pitfalls</h4><ul><li>Thinking the old list is invalid for the new costs. It need not be valid, but it can be. With all costs zero, every pool stays admissible forever.</li><li>Replacing each old pool by new pools separately. Even two new pools per old pool doubles the list every bit.</li></ul><h4>Ideas to try</h4><ul><li>Follow one pool of two tours through three bits and watch its excess grow.</li></ul></div></details>
+      <details class="topic"><summary>7. Rebuilding the list by random walks</summary><div class="body"><p><strong>Builds on:</strong> 5, 6.</p><p><strong>The story so far:</strong> we need a fresh list of 2^{o(n)} admissible pools that covers every active tour, built from scratch so its length does not depend on the old list. This is where the paper differs from the concurrent work of Jabal Ameli, Mohrin, Nederlof and Wang, who rebuild their lists by sampling sums from the old list and a covering argument from additive combinatorics.</p><p><strong>Key idea:</strong> a walk keeps a state V_i, the sum of the pools drawn so far, a sum of τ_i = i(i+1)/2 tours. The allowed sums are B_i(V) = {x_1 + ... + x_i : x_1 + 2x_2 + ... + i x_i = V}. Step i draws a pool Y_i from D_i(V_i) = {x + U : x active, U allowed}. With V_{i+1} = V_i + Y_i, write y_1 = x and y_{j+1} = x_j. Then V_{i+1} = y_1 + 2y_2 + ... + (i+1)y_{i+1} and Y_i = y_1 + ... + y_{i+1}, so every drawn pool is an allowed sum at the next step. A fixed active tour z is covered at step i with probability at least |B_i(V_i)|/|D_i(V_i)|. Running the walk backwards shows that the product of these ratios over the p steps is at least 1/N on average, so a random step covers z with probability at least about N^{-1/p} = 2^{-o(n)}.</p><h4>Questions</h4><ol start="15"><li>What is the state V_i of a walk, and why do the weights 1, ..., i make each drawn pool an allowed sum at the next step? (Section 2.4)</li><li>Why is a fixed active tour covered with probability 2^{-o(n)}, and what does the backward process do in this argument? (Section 2.4 and Lemma 5.3)</li><li>Why do the new pools stay admissible? (Section 2.4 and Lemma 5.2)</li><li>How do pairwise independent hashes let us draw a pool with probability at least 1/(8|D|) using only yes-or-no queries? (Section 2.5, Lemma 5.4 and Appendix A)</li></ol><h4>Common pitfalls</h4><ul><li>Thinking the coverage bound holds on every run. It holds on average over runs. A single unlucky run can have a small ratio |B_i(V_i)|/|D_i(V_i)| at every step, even when all costs are zero.</li><li>Drawing a uniform decomposition instead of a uniform vector. A vector with many decompositions would be favored, and the counting argument is about distinct vectors.</li><li>Thinking the random shift in the hash gives independence. The shift makes each hash uniform, but two inputs only hash independently because of the random linear map.</li><li>Thinking the sampler needs full independence. Pairwise independence is enough, because the isolation argument only looks at two vectors at a time.</li></ul><h4>Ideas to try</h4><ul><li>For p = 2, write out B_1, D_1, B_2 and D_2 for a graph with three tours and check the identity in Lemma 5.3 by hand.</li><li>Ask why the weights 1, ..., i and not all ones. Try all ones and see which step breaks.</li></ul></div></details>
+      <details class="topic"><summary>8. Queries, sparsity and the rate</summary><div class="body"><p><strong>Builds on:</strong> 2, 5, 7.</p><p><strong>The story so far:</strong> every step above is a question to the ETH counting algorithm about a few tours of a sparse graph. The parameters decide how many questions there are and how much each costs.</p><p><strong>Key idea:</strong> a query asks whether some tuple of tours with prescribed bits, sums, residues and hashes exists. A tour variable is the edge indicator vector of a tour, so one takes m bits and r of them take rm bits. Sparsification gives m = O(nq). A query on at most 2p - 1 tours of such a graph takes time 2^{O(pm/sqrt(log n))}, the list has length 2^{O(n log q/q)}, and the total is the number of subgraphs times the square of the list length times the query time. With p = q^2 and q = floor((log n)^{1/8}), both exponents are O(n log q/q), which gives the rate of Theorem 1.1.</p><h4>Questions</h4><ol start="19"><li>What questions does the algorithm ask the ETH counting algorithm, and what is a tour variable? (Sections 2.5 and 3.4)</li><li>How do p and q trade the length of the list against the time of a query, and where does the rate of Theorem 1.1 come from? (Section 2.6 and Section 6)</li><li>The concurrent paper gets exponent (log n)^{1/36} and this paper gets (log n)^{1/8}. Which parts of the two arguments are the same, and which part differs? (Section 1 and Use of AI)</li></ol><h4>Common pitfalls</h4><ul><li>Thinking a tour variable has one variable per possible tour, which would be exponentially many. It is m bits.</li><li>Thinking each query can mix any number of weighted sums freely. Each tour variable appears in at most one prescribed sum, which keeps the number of occurrences linear.</li><li>Treating the exponent 1/8 as the main point. It comes from parameter choices on top of the same core idea as the concurrent work.</li></ul><h4>Ideas to try</h4><ul><li>Recompute the rate with p = q instead of p = q^2 and see which exponent gets worse.</li></ul></div></details>
+      <p class="end">Whenever I want to wrap up, ask me to draw how the steps depend on each other, from the integer costs to the final tour, and compare my picture with Figure 1.</p>
+    </div>
+  </main>
+  <script type="text/plain" id="prompt-raw">We will work through the attached paper, "A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights", together. Below is the paper's story, told as a map of topics. Each topic has the story so far, the key idea, questions, common pitfalls, and ideas to try. There is no fixed order, but some topics depend on others.
+
+How to run the session:
+
+1. Start by asking me which topic I want to begin with, and let me jump between topics as I like. Each topic lists the topics it builds on. If I pick a topic whose prerequisites I have not covered, or my answer needs one, say which one and let me choose whether to go there first.
+2. When I pick a topic, tell me the story so far in a few sentences, so I know which problem this topic solves and why the previous idea was not enough. Do not give away the key idea yet.
+3. Ask me the topic's questions one at a time. Let me answer first. Then correct or complete my answer using the paper's definitions and the section given with the question, and give the key idea in your own words with a small concrete example.
+4. Watch for the common pitfalls listed with the topic. If my answer falls into one, say which one and show me a small example where the wrong version fails.
+5. After the questions, offer me the ideas to try. These are open-ended. Let me think first and only give hints when I ask.
+6. Tell me when my answer uses a fact that the paper only proves later. When a topic mentions earlier work, explain only as much of it as this paper needs.
+
+Summary. The paper solves ATSP with arbitrary real edge costs in time 2^{O(n log log n/(log n)^{1/8})}, assuming the ETH counting algorithm. It reads the edge costs one bit at a time. A tour more than n above the current minimum can never become optimal, so only the active tours, those within n of the minimum, matter. There can be exponentially many of them, and their costs are long numbers, so the algorithm does not list or count them directly. Instead it keeps a list of pools, sums of at most p tours, that together cover every active tour. A pool whose cost is close to t times the minimum fixes the cost of every tour it covers by a short residue, so short counting queries can find the new minimum and test which covered tours stay active. After every bit the list is rebuilt by short random walks, and a backward-run argument shows that every active tour is covered with probability 2^{-o(n)}. Sparsification keeps the queries small, and the choice p = q^2 with q = floor((log n)^{1/8}) trades the length of the list against the cost of a query. Concurrently and independently, Jabal Ameli, Mohrin, Nederlof and Wang reached the same core idea and rebuild their lists differently.
+
+## 1. The 2^n wall
+
+Builds on: nothing.
+
+The story so far: ATSP asks for a cheapest directed cycle through all n vertices. It has been solved in time O(n^2 2^n) since the 1960s. Apart from polynomial savings, the latest being O(2^n n^{1.855}) from Stoian's reduction to min-plus products with Liu's min-plus algorithm, nobody beat this on general inputs. (Section 1)
+
+Key idea: there are two classic ways to pay 2^n. The Held–Karp dynamic program stores, for every set S of vertices and every end vertex v, the cheapest path from a fixed start that visits exactly S and ends at v. Inclusion–exclusion instead counts closed walks of length n from the start that avoid a set S, which is one entry of a matrix power, and sums these counts over all S with sign (-1)^{|S|}. Walks that miss a vertex cancel, and each Hamiltonian cycle is counted once, in polynomial space.
+
+Questions:
+
+1. What does the Held–Karp table store, and why does it have about 2^n n entries?
+2. In the inclusion–exclusion count, why does every closed walk that misses a vertex cancel, and why does every Hamiltonian cycle count once?
+
+Common pitfalls:
+
+* Thinking A^n alone counts Hamiltonian cycles. The matrix power forgets which vertices a walk visited, so it also counts walks that repeat vertices.
+* Forgetting that inclusion–exclusion counts, while TSP minimizes. Subtraction works for counts but not inside a minimum.
+
+Ideas to try:
+
+* Count closed walks of length 3 that avoid S on a 3-vertex example by hand, and watch the cancellation happen.
+
+## 2. How Hamiltonicity became subexponential
+
+Builds on: 1.
+
+The story so far: inclusion–exclusion still sums over 2^n sets. In October 2026, OpenAI and Anthropic refuted the Exponential Time Hypothesis with algorithms that count the satisfying assignments of sparse systems of local tests in subexponential time. Turning this into a Hamiltonicity algorithm needed two more steps: shrink the graph to O(n) edges, and express "these edges form a tour" by local tests.
+
+Background: the counting algorithms of OpenAI and Anthropic; sparsification and subexponential Hamiltonicity by Koana, Kumabe and Nederlof, and by Ajaykrishnan E S, Lokshtanov, Saurabh and Xue; signed counting of cycle covers. (Sections 1, 3.3, 3.4 and Appendix C)
+
+Key idea: the ETH counting algorithm takes s bits and tests that each read a few of them, and counts the assignments that pass every test in time 2^{O(s/sqrt(log s))}. A tour is described by one bit per edge, so s is about the number of edges m, and the graph must be sparse. Local tests can check that every vertex has one edge in and one edge out, which gives cycle covers. A signed count, where every cycle that avoids a root can be marked and each mark flips the sign, cancels every cover with a cycle that avoids the root and leaves exactly the tours.
+
+Questions:
+
+3. What does the ETH counting algorithm count, and why does its running time depend on the number of bits s rather than on n?
+4. Why must the graph be sparse before the counting algorithm helps, and what does sparsification guarantee about the optimal tour?
+5. Local tests can check that every vertex has one edge in and one edge out. That gives cycle covers, not tours. How does signed counting remove the covers with more than one cycle?
+
+Common pitfalls:
+
+* Thinking the counting algorithm is subexponential in n for any graph. On a dense graph s is about n^2, and 2^{n^2/sqrt(log n)} is far worse than 2^n.
+* Thinking a local test can check connectivity. No single test sees the whole cover. The connectivity is handled by cancellation in the count, not by a test.
+* Thinking sparsification produces one sparse graph. It produces a list of 2^{o(n)} sparse subgraphs, and at least one of them keeps a cheapest tour.
+
+Ideas to try:
+
+* Take a 4-vertex graph with one tour and one cover made of two 2-cycles, and check by hand that the signed count gives 1.
+
+## 3. Why weights break it
+
+Builds on: 1, 2.
+
+The story so far: Hamiltonicity is now subexponential, but TSP asks for a minimum, and costs can be long numbers.
+
+Background: the weighted inclusion–exclusion (put x^{w(e)} on every edge and read off the lowest power), which costs time proportional to the largest weight W; the earlier subexponential bounds for small or moderate costs in Table 1. (Section 1 and Table 1)
+
+Key idea: putting x^{w(e)} on each edge turns the count into a polynomial whose lowest surviving power is the minimum cost. The polynomial has degree up to nW, so with n-bit costs it has about 2^n coefficients. A count with costs written into it has to carry these long numbers, which is exactly what the sparse counting algorithm cannot afford.
+
+Questions:
+
+6. Why does carrying the cost inside the count cost a factor of about W, and why is that fatal for costs of n bits?
+7. Why can't we just reduce costs modulo a small number Q and look for the residue of the minimum? What goes wrong with tours far above the minimum?
+
+Common pitfalls:
+
+* Thinking the trouble is partial walks that are expensive now but cheap later. Reducing mod Q along the way is harmless. The trouble is at the end: every tour is counted, and a tour far above the minimum can have the same residue as a cheap one.
+* Thinking a bigger modulus fixes it. A modulus larger than every cost difference brings back the long numbers.
+
+Ideas to try:
+
+* With costs in {0, ..., 100} and Q = 7, build two tours whose costs differ by 7 and see that the residues cannot tell them apart.
+
+## 4. Reading the costs one bit at a time
+
+Builds on: 3.
+
+The story so far: the count can only handle a short range of costs. So we make sure the costs we count are always in a short range.
+
+Key idea: append one bit of every cost per round, from the most significant bit. The new cost of a tour is c'(x) = 2c(x) + β(x), where β(x) ≤ n counts the edges of x whose next bit is one. So the new minimum μ' satisfies 2μ ≤ μ' ≤ 2μ + n. If c(x) > μ + n, then c'(x) ≥ 2c(x) > 2μ + 2n ≥ μ' + n, so a tour more than n above the minimum stays more than n above it forever. Only the active tours, those within n of the current minimum, can still become optimal.
+
+Questions:
+
+8. Why does a tour more than n above the current minimum never become optimal? (Section 2.1)
+9. Why is every tour that is active after a bit also active before it, that is, A(c′) ⊆ A(c)? (Section 4 and Lemma 4.1)
+
+Common pitfalls:
+
+* Measuring "within n" in the original units. It is n units of the last bit read.
+* Thinking the active tours are few. If all costs share their first bits, every tour is active, and there can be (n-1)! of them.
+
+Ideas to try:
+
+* Write three edge costs in binary, read them bit by bit, and track which tours of a 4-vertex graph stay active.
+
+## 5. Pools and an exact cost test
+
+Builds on: 4.
+
+The story so far: the active tours have costs in a short window, but there are too many to list, and deciding which tours are active needs their full costs.
+
+Key idea: a pool is the sum of t ≤ p tours as a vector of edge multiplicities. It covers a tour x if the pool minus x is still a sum of t-1 tours. A pool covers many tours besides the ones it was formed from. The excess of a pool U is c(U) - tμ. Every tour has cost at least μ, so in any decomposition of U every term c(x_i) - μ is nonnegative and at most the excess. If the excess is at most 2^{p-1}n, the cost of every tour the pool covers is pinned down by a residue modulo a short number, and the counting algorithm can test it.
+
+Questions:
+
+10. What does a pool store, and how can one pool of two tours cover 2^{n/3} tours? (Section 2.2 and Figure 2)
+11. Why does a bound on the excess of a pool turn the cost test into a short residue test? (Section 2.2 and Lemma 4.2)
+12. Why do we need the decomposition check, that the rest of the pool also splits into tours? (Section 2.2)
+
+Common pitfalls:
+
+* Confusing "covers" with "was formed from". A pool covers every tour that completes to a decomposition, including tours nobody drew.
+* Checking only that a tour uses edges of the pool. Then the rest of the pool can be a cycle cover instead of tours, and the residue can report a wrong cost.
+* Forgetting why the terms are nonnegative. It is because μ is the minimum. With a prescribed target cost instead of the minimum, terms could be negative and the residue argument breaks.
+
+Ideas to try:
+
+* Draw Figure 2 for n = 6 and list the tours that the pool covers.
+
+## 6. Reading one more bit
+
+Builds on: 5.
+
+The story so far: we have a list of pools that covers every active tour. Now one more bit arrives.
+
+Key idea: the old pools still cover every tour that is active after the bit, since A(c') ⊆ A(c). Queries on the old pools find the new minimum μ' = 2μ + δ and which covered tours stay active. But each new bit doubles the excess of a pool and adds up to pn, so after a few bits the pools leave the short range. The list must be rebuilt after every bit.
+
+Questions:
+
+13. How is the new minimum found from the old list? (Section 2.3 and Lemma 4.1)
+14. Why does the list have to be rebuilt after every bit? (Section 2.3)
+
+Common pitfalls:
+
+* Thinking the old list is invalid for the new costs. It need not be valid, but it can be. With all costs zero, every pool stays admissible forever.
+* Replacing each old pool by new pools separately. Even two new pools per old pool doubles the list every bit.
+
+Ideas to try:
+
+* Follow one pool of two tours through three bits and watch its excess grow.
+
+## 7. Rebuilding the list by random walks
+
+Builds on: 5, 6.
+
+The story so far: we need a fresh list of 2^{o(n)} admissible pools that covers every active tour, built from scratch so its length does not depend on the old list. This is where the paper differs from the concurrent work of Jabal Ameli, Mohrin, Nederlof and Wang, who rebuild their lists by sampling sums from the old list and a covering argument from additive combinatorics.
+
+Key idea: a walk keeps a state V_i, the sum of the pools drawn so far, a sum of τ_i = i(i+1)/2 tours. The allowed sums are B_i(V) = {x_1 + ... + x_i : x_1 + 2x_2 + ... + i x_i = V}. Step i draws a pool Y_i from D_i(V_i) = {x + U : x active, U allowed}. With V_{i+1} = V_i + Y_i, write y_1 = x and y_{j+1} = x_j. Then V_{i+1} = y_1 + 2y_2 + ... + (i+1)y_{i+1} and Y_i = y_1 + ... + y_{i+1}, so every drawn pool is an allowed sum at the next step. A fixed active tour z is covered at step i with probability at least |B_i(V_i)|/|D_i(V_i)|. Running the walk backwards shows that the product of these ratios over the p steps is at least 1/N on average, so a random step covers z with probability at least about N^{-1/p} = 2^{-o(n)}.
+
+Questions:
+
+15. What is the state V_i of a walk, and why do the weights 1, ..., i make each drawn pool an allowed sum at the next step? (Section 2.4)
+16. Why is a fixed active tour covered with probability 2^{-o(n)}, and what does the backward process do in this argument? (Section 2.4 and Lemma 5.3)
+17. Why do the new pools stay admissible? (Section 2.4 and Lemma 5.2)
+18. How do pairwise independent hashes let us draw a pool with probability at least 1/(8|D|) using only yes-or-no queries? (Section 2.5, Lemma 5.4 and Appendix A)
+
+Common pitfalls:
+
+* Thinking the coverage bound holds on every run. It holds on average over runs. A single unlucky run can have a small ratio |B_i(V_i)|/|D_i(V_i)| at every step, even when all costs are zero.
+* Drawing a uniform decomposition instead of a uniform vector. A vector with many decompositions would be favored, and the counting argument is about distinct vectors.
+* Thinking the random shift in the hash gives independence. The shift makes each hash uniform, but two inputs only hash independently because of the random linear map.
+* Thinking the sampler needs full independence. Pairwise independence is enough, because the isolation argument only looks at two vectors at a time.
+
+Ideas to try:
+
+* For p = 2, write out B_1, D_1, B_2 and D_2 for a graph with three tours and check the identity in Lemma 5.3 by hand.
+* Ask why the weights 1, ..., i and not all ones. Try all ones and see which step breaks.
+
+## 8. Queries, sparsity and the rate
+
+Builds on: 2, 5, 7.
+
+The story so far: every step above is a question to the ETH counting algorithm about a few tours of a sparse graph. The parameters decide how many questions there are and how much each costs.
+
+Key idea: a query asks whether some tuple of tours with prescribed bits, sums, residues and hashes exists. A tour variable is the edge indicator vector of a tour, so one takes m bits and r of them take rm bits. Sparsification gives m = O(nq). A query on at most 2p - 1 tours of such a graph takes time 2^{O(pm/sqrt(log n))}, the list has length 2^{O(n log q/q)}, and the total is the number of subgraphs times the square of the list length times the query time. With p = q^2 and q = floor((log n)^{1/8}), both exponents are O(n log q/q), which gives the rate of Theorem 1.1.
+
+Questions:
+
+19. What questions does the algorithm ask the ETH counting algorithm, and what is a tour variable? (Sections 2.5 and 3.4)
+20. How do p and q trade the length of the list against the time of a query, and where does the rate of Theorem 1.1 come from? (Section 2.6 and Section 6)
+21. The concurrent paper gets exponent (log n)^{1/36} and this paper gets (log n)^{1/8}. Which parts of the two arguments are the same, and which part differs? (Section 1 and Use of AI)
+
+Common pitfalls:
+
+* Thinking a tour variable has one variable per possible tour, which would be exponentially many. It is m bits.
+* Thinking each query can mix any number of weighted sums freely. Each tour variable appears in at most one prescribed sum, which keeps the number of occurrences linear.
+* Treating the exponent 1/8 as the main point. It comes from parameter choices on top of the same core idea as the concurrent work.
+
+Ideas to try:
+
+* Recompute the rate with p = q instead of p = q^2 and see which exponent gets worse.
+
+Whenever I want to wrap up, ask me to draw how the steps depend on each other, from the integer costs to the final tour, and compare my picture with Figure 1.</script>
+  <script>
+    const sections = document.querySelectorAll('.prompt details');
+    const toggle = document.getElementById('toggle');
+    const syncToggle = () => {
+      toggle.textContent = [...sections].every(d => d.open) ? 'Collapse all' : 'Expand all';
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.textContent === 'Expand all';
+      sections.forEach(d => { d.open = open; });
+      syncToggle();
+    });
+    sections.forEach(d => d.addEventListener('toggle', syncToggle));
+    document.getElementById('copy').addEventListener('click', async (e) => {
+      const text = document.getElementById('prompt-raw').textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      e.target.textContent = 'Copied';
+      setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+    });
+  </script>
+</body>
+</html>
